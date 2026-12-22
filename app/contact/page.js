@@ -5,7 +5,7 @@ import { site, wa, msg } from "@/lib/content";
 
 import Crumbs from "@/components/Crumbs";
 
-export const metadata = { title: { absolute: "Contact IFOURHUB | Taliparamba, Kannur" }, description: "Find IFOURHUB in Taliparamba, Kannur, Kerala. Call, message on WhatsApp or get directions to the store." };
+export const metadata = { title: { absolute: "Contact IFOURHUB | Taliparamba, Kannur" }, alternates: { canonical: "/contact" }, description: "Find IFOURHUB in Taliparamba, Kannur, Kerala. Call, message on WhatsApp or get directions to the store." };
 
 export default function Contact() {
   return (

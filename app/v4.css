@@ -195,3 +195,6 @@ html.js .reveal.r3d.is-in { opacity: 1; transform: none; }
 @media (max-width: 1100px) { .cw__grid { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 800px) { .cw__grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 520px) { .cw__grid { grid-template-columns: repeat(2, 1fr); } .cw__cap { font-size: .85rem; } }
+
+.pc__img { position: relative; }
+.pc__rep { position: absolute; left: .6rem; bottom: .6rem; z-index: 1; font-size: .68rem; color: #5b5f5b; background: rgba(255,255,255,.85); padding: .2rem .45rem; }

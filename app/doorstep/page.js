@@ -7,7 +7,7 @@ import Crumbs from "@/components/Crumbs";
 import WaForm from "@/components/WaForm";
 import { visitSteps, faqs, msg } from "@/lib/content";
 
-export const metadata = { title: "Doorstep service", description: "IFOURHUB visits you for repairs, setup, delivery and collection. Free within 5 km of the shop in Taliparamba." };
+export const metadata = { title: { absolute: "Doorstep Mobile Service in Taliparamba | IFOURHUB" }, alternates: { canonical: "/doorstep" }, description: "IFOURHUB visits you for repairs, setup, delivery and collection. Free within 5 km of the shop in Taliparamba." };
 
 export default function Doorstep() {
   return (
@@ -53,6 +53,7 @@ export default function Doorstep() {
 
       <section className="wrap section split" aria-labelledby="faq-title">
         <h2 id="faq-title" className="h2">Good to know.</h2>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
         <Faq items={faqs} />
       </section>
 

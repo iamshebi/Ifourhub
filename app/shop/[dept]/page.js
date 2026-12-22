@@ -9,7 +9,7 @@ export function generateStaticParams() { return readCatalog().departments.map((d
 export const dynamicParams = false;
 export function generateMetadata({ params }) {
   const i = deptInfo[params.dept]; if (!i) return {};
-  return { title: { absolute: `${i.seo[0]} | IFOURHUB` }, description: i.seo[1] };
+  return { title: { absolute: `${i.seo[0]} | IFOURHUB` }, description: i.seo[1], alternates: { canonical: `/shop/${params.dept}` } };
 }
 
 export default function Dept({ params }) {

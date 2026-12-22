@@ -31,6 +31,13 @@
 "h": 640
 },
 {
+"k": "xiaomi-redmi",
+"n": "Xiaomi and Redmi",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
 "k": "vivo",
 "n": "Vivo",
 "wide": false,
@@ -152,6 +159,13 @@
 "h": 640
 },
 {
+"k": "memory-cards",
+"n": "Memory cards",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
 "k": "mobile-accessories",
 "n": "Mobile accessories",
 "wide": false,
@@ -205,6 +219,13 @@
 {
 "k": "speakers",
 "n": "Speakers",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "microphones",
+"n": "Microphones",
 "wide": false,
 "w": 640,
 "h": 640

@@ -14,8 +14,8 @@ import ButtonGlow from "@/components/ButtonGlow";
 import { site, wa, msg } from "@/lib/content";
 import { WhatsApp } from "@/components/Icons";
 
-const title = "IFOURHUB | iPhone shop in Taliparamba, Kannur";
-const description = "New and pre-owned iPhones, accessories and repairs in Taliparamba. Free doorstep visits within 5 km, trade-in up to 80% and EMI available.";
+const title = "IFOURHUB | iPhone, Android and Phone Repairs in Taliparamba, Kannur";
+const description = "New and pre-owned iPhones, Android phones, accessories and repairs in Taliparamba, Kannur. Free doorstep visits within 5 km, trade-in and EMI.";
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -23,12 +23,19 @@ export const metadata = {
   description,
   openGraph: { title, description, url: site.url, siteName: "IFOURHUB", locale: "en_IN", type: "website" },
   twitter: { card: "summary_large_image", title, description },
+  alternates: { canonical: "/" },
+  keywords: ["iPhone shop Taliparamba", "mobile shop Taliparamba", "phone repair Taliparamba", "pre-owned iPhone Kannur", "iPhone repair Kannur", "mobile accessories Taliparamba", "Android phones Taliparamba"],
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 export const viewport = { themeColor: "#0d0e0c", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const schema = {
-  "@context": "https://schema.org", "@type": "MobilePhoneStore", name: "IFOURHUB", url: site.url,
-  telephone: `+${site.wa}`,
+  "@context": "https://schema.org", "@type": "MobilePhoneStore", "@id": `${site.url}/#store`, name: "IFOURHUB", url: site.url,
+  telephone: `+${site.wa}`, image: `${site.url}/opengraph-image`, logo: `${site.url}/img/mark.svg`, hasMap: site.maps,
+  description,
+  areaServed: [{ "@type": "City", name: "Taliparamba" }, { "@type": "AdministrativeArea", name: "Kannur" }],
+  contactPoint: [{ "@type": "ContactPoint", telephone: `+${site.wa}`, contactType: "sales", availableLanguage: ["English", "Malayalam"] }, { "@type": "ContactPoint", telephone: site.storeLine, contactType: "customer service" }],
+  knowsAbout: ["iPhone", "Android phones", "Phone repair", "Mobile accessories", "Phone trade-in"],
   address: { "@type": "PostalAddress", addressLocality: "Taliparamba", addressRegion: "Kerala", postalCode: site.postcode, addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: site.lat, longitude: site.lng },
   openingHoursSpecification: [

@@ -7,7 +7,7 @@ import { WhatsApp } from "@/components/Icons";
 import { readCatalog } from "@/lib/catalog";
 import { wa } from "@/lib/content";
 
-export const metadata = { title: { absolute: "Pre-Owned iPhones in Taliparamba | IFOURHUB" }, description: "Individually described pre-owned iPhones with condition and battery health. Confirm current availability with the store." };
+export const metadata = { title: { absolute: "Pre-Owned iPhones in Taliparamba | IFOURHUB" }, alternates: { canonical: "/pre-owned" }, description: "Individually described pre-owned iPhones with condition and battery health. Confirm current availability with the store." };
 
 const fields = [
   ["Device", "Exact model, storage and colour."],

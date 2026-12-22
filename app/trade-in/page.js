@@ -3,7 +3,7 @@ import Close from "@/components/Close";
 import Crumbs from "@/components/Crumbs";
 import { msg } from "@/lib/content";
 
-export const metadata = { title: "Trade-in estimator", description: "Get an approximate trade-in value for your iPhone in a few taps. IFOURHUB, Taliparamba, Kannur. Final value confirmed after checking the phone." };
+export const metadata = { title: { absolute: "Phone Trade-in Value in Taliparamba | IFOURHUB" }, alternates: { canonical: "/trade-in" }, description: "Get an approximate trade-in value for your iPhone, or send your Android phone details for a valuation. IFOURHUB, Taliparamba, Kannur." };
 
 export default function TradeInPage() {
   return (

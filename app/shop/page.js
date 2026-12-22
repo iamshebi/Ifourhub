@@ -5,7 +5,7 @@ import Crumbs from "@/components/Crumbs";
 import Link from "next/link";
 import { readCatalog, deptInfo } from "@/lib/catalog";
 
-export const metadata = { title: "Shop", description: "iPhones, Android phones, cases, chargers, audio, wearables and gadgets at IFOURHUB, Taliparamba. Enquire on WhatsApp for availability." };
+export const metadata = { title: { absolute: "Shop Phones and Accessories in Taliparamba | IFOURHUB" }, alternates: { canonical: "/shop" }, description: "iPhones, Android phones, cases, chargers, audio, wearables and gadgets at IFOURHUB, Taliparamba. Enquire on WhatsApp for availability." };
 
 export default function Shop() {
   const catalog = readCatalog();

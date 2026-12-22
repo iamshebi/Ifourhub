@@ -5,13 +5,18 @@ import { WhatsApp } from "@/components/Icons";
 import Crumbs from "@/components/Crumbs";
 import WaForm from "@/components/WaForm";
 import CategoryWall from "@/components/CategoryWall";
-import { repairs, repairSteps, photo, wa } from "@/lib/content";
+import { repairs, repairSteps, photo, wa, site } from "@/lib/content";
 
-export const metadata = { title: { absolute: "Mobile Repairs in Taliparamba | IFOURHUB" }, description: "iPhone and Android repairs at IFOURHUB, Taliparamba: screens, batteries, charging ports, cameras, software and board-level faults. Estimate confirmed before work starts." };
+export const metadata = { title: { absolute: "Mobile Repairs in Taliparamba | IFOURHUB" }, alternates: { canonical: "/repairs" }, description: "iPhone and Android repairs at IFOURHUB, Taliparamba: screens, batteries, charging ports, cameras, software and board-level faults. Estimate confirmed before work starts." };
+
+const ld = { "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile phone repair", provider: { "@id": `${site.url}/#store` },
+  areaServed: { "@type": "City", name: "Taliparamba" },
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Repairs", itemListElement: repairs.map((r) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: r.name, description: r.note } })) } };
 
 export default function Repairs() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="wrap phead">
         <Crumbs items={[["/", "Home"], ["/repairs", "Repairs"]]} />
         <div className="phead__row">

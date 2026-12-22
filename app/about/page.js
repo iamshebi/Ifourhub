@@ -4,7 +4,7 @@ import Reveal from "@/components/Reveal";
 import Close from "@/components/Close";
 import { site } from "@/lib/content";
 
-export const metadata = { title: { absolute: "About IFOURHUB | Taliparamba, Kannur" }, description: "IFOURHUB is a mobile and technology store in Taliparamba, Kannur, Kerala, for iPhones, Android phones, accessories, repairs and trade-in." };
+export const metadata = { title: { absolute: "About IFOURHUB | Taliparamba, Kannur" }, alternates: { canonical: "/about" }, description: "IFOURHUB is a mobile and technology store in Taliparamba, Kannur, Kerala, for iPhones, Android phones, accessories, repairs and trade-in." };
 
 const values = [
   ["Clear product details", "Storage, condition and battery health stated, so you know what you are choosing."],
