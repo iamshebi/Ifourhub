@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import ShopCatalog from "@/components/ShopCatalog";
 import Close from "@/components/Close";
+import CategoryWall from "@/components/CategoryWall";
 import Crumbs from "@/components/Crumbs";
 import { readCatalog, deptInfo } from "@/lib/catalog";
 
@@ -25,6 +26,7 @@ export default function Dept({ params }) {
         </div>
       </header>
       <section className="wrap" aria-label={i.title}><ShopCatalog catalog={catalog} dept={d.id} tabs={false} /></section>
+      <CategoryWall groups={[d.id]} title={d.id === "android" ? "Brands we stock" : "More in this range"} />
       <Close title={`Ask about ${d.id === "iphones" ? "iPhone" : i.title.toLowerCase()}.`} text="Send the model or a photo of what you need. We will confirm availability on WhatsApp." />
     </>
   );

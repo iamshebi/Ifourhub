@@ -1,5 +1,6 @@
 import ShopCatalog from "@/components/ShopCatalog";
 import Close from "@/components/Close";
+import CategoryWall from "@/components/CategoryWall";
 import Crumbs from "@/components/Crumbs";
 import Link from "next/link";
 import { readCatalog, deptInfo } from "@/lib/catalog";
@@ -19,6 +20,7 @@ export default function Shop() {
         <ul className="dept-links">{catalog.departments.map((d) => <li key={d.id}><Link href={`/shop/${d.id}`}>{deptInfo[d.id]?.title || d.en}</Link></li>)}</ul>
       </header>
       <section className="wrap" aria-label="Products"><ShopCatalog catalog={catalog} /></section>
+      <CategoryWall groups={["iphones", "android", "accessories", "audio", "wearables", "gadgets"]} />
       <Close title="Looking for a specific model?" text="Tell us the model, colour and storage. If we do not have it, we will tell you when it comes in." />
     </>
   );

@@ -1,0 +1,401 @@
+{
+"iphones": [
+{
+"k": "apple-iphone",
+"n": "Apple iPhone",
+"wide": false,
+"w": 640,
+"h": 640
+}
+],
+"android": [
+{
+"k": "phone-brands-overview",
+"n": "All phone brands",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "samsung-galaxy",
+"n": "Samsung Galaxy",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "oneplus",
+"n": "OnePlus",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "vivo",
+"n": "Vivo",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "oppo",
+"n": "OPPO",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "realme",
+"n": "Realme",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "motorola",
+"n": "Motorola",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "other-brands",
+"n": "Other brands",
+"wide": false,
+"w": 640,
+"h": 640
+}
+],
+"accessories": [
+{
+"k": "accessories-audio-charging-overview",
+"n": "Accessories, audio and charging",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "cases-covers",
+"n": "Cases and covers",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "screen-protectors",
+"n": "Screen protectors",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "camera-protectors",
+"n": "Camera protectors",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "chargers-adapters",
+"n": "Chargers and adapters",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "cables",
+"n": "Cables",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "adapters-converters",
+"n": "Adapters and converters",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "power-banks",
+"n": "Power banks",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "power-accessories",
+"n": "Power accessories",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "car-chargers",
+"n": "Car chargers",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "mounts-holders",
+"n": "Mounts and holders",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "usb-drives",
+"n": "USB drives",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "mobile-accessories",
+"n": "Mobile accessories",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "wallets-pouches",
+"n": "Wallets and pouches",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "laptop-accessories",
+"n": "Laptop accessories",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "bags-backpacks",
+"n": "Bags and backpacks",
+"wide": false,
+"w": 640,
+"h": 640
+}
+],
+"audio": [
+{
+"k": "earbuds",
+"n": "Earbuds",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "headphones",
+"n": "Headphones",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "neckbands",
+"n": "Neckbands",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "speakers",
+"n": "Speakers",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "bluetooth-audio",
+"n": "Bluetooth audio",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "audio-accessories",
+"n": "Audio accessories",
+"wide": false,
+"w": 640,
+"h": 640
+}
+],
+"wearables": [
+{
+"k": "wearables-gadgets-pc-car-overview",
+"n": "Wearables and gadgets",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "smart-watches",
+"n": "Smartwatches",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "fitness-bands",
+"n": "Fitness bands",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "watch-straps",
+"n": "Watch straps",
+"wide": false,
+"w": 640,
+"h": 640
+}
+],
+"gadgets": [
+{
+"k": "trackers",
+"n": "Trackers",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "phone-stands",
+"n": "Phone stands",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "smart-gadgets",
+"n": "Smart gadgets",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "smart-home",
+"n": "Smart home",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "gaming-accessories",
+"n": "Gaming accessories",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "gaming-consoles",
+"n": "Gaming consoles",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "lifestyle",
+"n": "Lifestyle",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "fragrances",
+"n": "Fragrances",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "gift-cards",
+"n": "Gift cards",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "other-items",
+"n": "Other items",
+"wide": false,
+"w": 640,
+"h": 640
+}
+],
+"repairs": [
+{
+"k": "repair-protection-lifestyle-overview",
+"n": "Protection and fitting",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "display-screens",
+"n": "Display screens",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "batteries",
+"n": "Batteries",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "charging-ports",
+"n": "Charging ports",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "flex-cables",
+"n": "Flex cables",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "mainboards",
+"n": "Mainboards",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "repair-parts",
+"n": "Repair parts",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "repair-tools",
+"n": "Repair tools",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "repair-kits",
+"n": "Repair kits",
+"wide": false,
+"w": 640,
+"h": 640
+},
+{
+"k": "specialized-repair",
+"n": "Specialised repair",
+"wide": false,
+"w": 640,
+"h": 640
+}
+]
+}

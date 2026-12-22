@@ -4,6 +4,7 @@ import RepairPhone from "@/components/RepairPhone";
 import { WhatsApp } from "@/components/Icons";
 import Crumbs from "@/components/Crumbs";
 import WaForm from "@/components/WaForm";
+import CategoryWall from "@/components/CategoryWall";
 import { repairs, repairSteps, photo, wa } from "@/lib/content";
 
 export const metadata = { title: { absolute: "Mobile Repairs in Taliparamba | IFOURHUB" }, description: "iPhone and Android repairs at IFOURHUB, Taliparamba: screens, batteries, charging ports, cameras, software and board-level faults. Estimate confirmed before work starts." };
@@ -38,6 +39,8 @@ export default function Repairs() {
           </div>
         </div>
       </section>
+      <CategoryWall groups={["repairs"]} title="Parts and repair work." lead="Tap a repair area to ask about your phone on WhatsApp." repair />
+
       <section className="wrap section" aria-labelledby="journey">
         <h2 id="journey" className="h2" style={{ marginBottom: "2.5rem" }}>How a repair works.</h2>
         <ol className="how how--5">{repairSteps.map((s, i) => <Reveal as="li" className="r3d" key={s.title} delay={i * 80}><span className="n">Step {i + 1}</span><h3 className="h3">{s.title}</h3><p>{s.text}</p></Reveal>)}</ol>
