@@ -31,7 +31,7 @@ http.createServer(async (req, res) => {
     return send(res, 404, { message: 'nf ' + p });
   }
   if (u.pathname.startsWith('/api/')) {
-    const n = u.pathname.slice(5); const f = path.join(ROOT, 'api', n + '.js');
+    const n = u.pathname.slice(5); const f = path.join(ROOT, 'lib/admin/api', n + '.js');
     if (n.startsWith('_') || !fs.existsSync(f)) return send(res, 404, {});
     delete require.cache[f]; try { return await require(f)(req, res) } catch (e) { console.error(e); return send(res, 500, { error: String(e) }) }
   }
