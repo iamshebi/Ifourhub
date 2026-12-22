@@ -19,7 +19,7 @@ export default function Hero() {
           <span className="line"><span style={{ "--d": "420ms" }}>that comes to you.</span></span>
         </h1>
         <div className="hero__aside">
-          <p>New and pre-owned iPhones, accessories and repairs in Taliparamba. Within 5 km of the shop, we visit you for free.</p>
+          <p>New and pre-owned iPhones, accessories and repairs in Taliparamba. Within 5 km of the shop, every service comes to your door free.</p>
           <div className="hero__actions">
             <Magnetic><a className="btn btn--lime" href={wa(msg.visit)} target="_blank" rel="noopener"><WhatsApp className="btn__icon" />Book a doorstep visit</a></Magnetic>
             <Link className="link" href="/shop">See what's in stock<Chevron /></Link>

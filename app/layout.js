@@ -11,6 +11,8 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ButtonGlow from "@/components/ButtonGlow";
+import DoorstepPill from "@/components/DoorstepPill";
+import Tracking from "@/components/Tracking";
 import { site, wa, msg } from "@/lib/content";
 import { WhatsApp } from "@/components/Icons";
 
@@ -59,6 +61,8 @@ export default function RootLayout({ children }) {
         <Nav />
         {children}
         <Footer />
+        <DoorstepPill />
+        <Tracking />
         <a className="fab" href={wa(msg.hello)} target="_blank" rel="noopener" aria-label="Chat with IFOURHUB on WhatsApp"><WhatsApp /><span>Chat with us</span></a>
       </body>
     </html>

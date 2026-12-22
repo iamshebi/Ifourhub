@@ -7,3 +7,6 @@ export const Chevron = ({ dir = "right", ...p }) => (
 export const Plus = (p) => (
   <svg viewBox="0 0 16 16" aria-hidden="true" {...p}><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>
 );
+export const Phone = (p) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}><path d="M5 3h3.5l1.8 4.6-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 14.5V18a2 2 0 0 1-2.2 2A16 16 0 0 1 4 6.2 2 2 0 0 1 5 3z" /></svg>
+);

@@ -4,7 +4,7 @@ module.exports = {
   reactStrictMode: true,
   poweredByHeader: false,
   async rewrites() { return [{ source: "/admin", destination: "/admin.html" }]; },
-  async redirects() { return [{ source: "/visit", destination: "/contact", permanent: true }]; },
+  async redirects() { return [{ source: "/visit", destination: "/contact", permanent: true }, { source: "/5km", destination: "/free-doorstep", permanent: false }, { source: "/free", destination: "/free-doorstep", permanent: false }]; },
   async headers() {
     return [
       { source: "/catalog.json", headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }] },

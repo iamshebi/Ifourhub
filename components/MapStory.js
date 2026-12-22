@@ -34,12 +34,12 @@ export default function MapStory() {
         <div className="mstory__stage">
           <MapScene progress={scrollYProgress} labels={mapLabels} className="mstory__gl" />
           <div className="wrap mstory__copy">
-            <h2 className="h2">Inside 5 km, the visit is free.</h2>
-            <p className="lead">Further out, we add a small fuel charge and tell you the amount before we set off.</p>
+            <h2 className="h2">Inside 5 km, every service comes to your door free.</h2>
+            <p className="lead">Repairs, delivery, setup and trade-in checks, with no visit charge. Further out, a small fuel charge, confirmed before we set off.</p>
             <div className="mstory__steps">{visitSteps.map((s, i) => <Step key={s.title} s={s} i={i} p={scrollYProgress} />)}</div>
             <div className="hero__actions">
               <a className="btn btn--lime" href={wa(msg.visit)} target="_blank" rel="noopener"><WhatsApp className="btn__icon" />Book a visit</a>
-              <Link className="link" href="/doorstep">How it works<Chevron /></Link>
+              <Link className="link" href="/free-doorstep">See the free service<Chevron /></Link>
             </div>
           </div>
         </div>
