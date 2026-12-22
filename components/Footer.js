@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="foot__grid">
           <div className="foot__brand">
-            <img src="/img/lockup-light.svg" alt="IFOURHUB" width="140" height="99" />
+            <img className="on-dark" src="/img/lockup-light.svg" alt="IFOURHUB" width="140" height="99" /><img className="on-light" src="/img/lockup.svg" alt="" width="140" height="99" />
             <p>New and pre-owned iPhones, accessories and repairs in Taliparamba, with doorstep visits across Kannur.</p>
           </div>
           <div><h4>Pages</h4><ul>{[{ href: "/", label: "Home" }, ...nav].map((n) => <li key={n.href}><Link href={n.href}>{n.label}</Link></li>)}</ul></div>

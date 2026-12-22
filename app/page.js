@@ -10,6 +10,7 @@ import Curtain from "@/components/Curtain";
 import CountUp from "@/components/CountUp";
 import OpenNow from "@/components/OpenNow";
 import Finder from "@/components/Finder";
+import Five from "@/components/Five";
 import { readCatalog } from "@/lib/catalog";
 import { WhatsApp, Chevron } from "@/components/Icons";
 import { site, wa, msg, range } from "@/lib/content";
@@ -35,8 +36,10 @@ export default function Home() {
       <Hero />
 
       <section className="wrap statement" aria-label="About IFOURHUB">
-        <WordReveal text="We sell new and pre-owned iPhones, Android phones and the accessories around them, repair the one you already have, and take your old phone in exchange. If you live within 5 km of the shop, most of it can happen at your door." />
+        <WordReveal text="We sell new and pre-owned iPhones, Android phones and the accessories around them, repair the one you already have, and take your old phone in exchange. Within 5 km of the shop, all of it comes to your door, and the visit is free." />
       </section>
+
+      <Five />
 
       <Finder />
 

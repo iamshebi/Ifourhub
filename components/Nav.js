@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { nav, wa, msg, site } from "@/lib/content";
 import { WhatsApp } from "./Icons";
+import Mark from "./Mark";
+import ThemeToggle from "./ThemeToggle";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -37,8 +39,9 @@ export default function Nav() {
       <header className={`nav ${scrolled ? "nav--raised" : ""} ${open ? "nav--open" : ""}`}>
         <div className="nav__bar">
           <Link href="/" className="nav__brand" aria-label="IFOURHUB, home">
-            <img src="/img/mark-light.svg" alt="" width="22" height="23" />
-            <img className="nav__word" src="/img/wordmark-light.svg" alt="IFOURHUB" width="104" height="13" />
+            <Mark size={22} />
+            <img className="nav__word on-dark" src="/img/wordmark-light.svg" alt="IFOURHUB" width="104" height="13" />
+            <img className="nav__word on-light" src="/img/wordmark.svg" alt="" width="104" height="13" />
           </Link>
           <nav className="nav__links" aria-label="Main" onMouseLeave={() => setHover(null)}>
             {nav.map((n) => (
@@ -59,7 +62,8 @@ export default function Nav() {
               </div>
             ))}
           </nav>
-          <a className="btn btn--lime btn--small nav__cta" href={wa(msg.hello)} target="_blank" rel="noopener">
+          <ThemeToggle className="nav__tt" />
+          <a className="btn btn--solid btn--small nav__cta" href={wa(msg.hello)} target="_blank" rel="noopener">
             <WhatsApp className="btn__icon" />WhatsApp
           </a>
           <button className="nav__toggle" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
@@ -86,6 +90,7 @@ export default function Nav() {
             <motion.div className="menu__foot" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35, duration: 0.5 }}>
               <a className="btn btn--lime" href={wa(msg.hello)} target="_blank" rel="noopener"><WhatsApp className="btn__icon" />Chat on WhatsApp</a>
               <p>{site.town}, {site.district}</p>
+              <ThemeToggle className="menu__tt" />
             </motion.div>
           </motion.div>
         )}
