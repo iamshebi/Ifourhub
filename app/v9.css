@@ -66,3 +66,8 @@
 .menu__tt { margin-top: .5rem; }
 @media (max-width: 1180px) { .nav__tt { margin-left: auto; margin-right: .6rem; } }
 @media (prefers-reduced-motion: reduce) { .tsw__knob { transition: none; } }
+
+/* Keep every menu label on one line now that the switch sits in the bar */
+.nav__link, .nav__label { white-space: nowrap; }
+@media (min-width: 1181px) and (max-width: 1500px) { .nav__link { padding: .5rem .55rem !important; font-size: .86rem; } .nav__tt { margin-right: .35rem; } }
+@media (min-width: 1181px) and (max-width: 1300px) { .nav__link { padding: .5rem .42rem !important; font-size: .82rem; } }
