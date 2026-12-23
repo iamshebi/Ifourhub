@@ -59,6 +59,8 @@ function uid(base) { let id = slug(base), k = id, i = 2; while (byId(k)) k = id 
 /* ---------- boot / login ---------- */
 async function boot() {
   let me; try { me = await api('me') } catch (e) { return fatal('Cannot reach the server. Check your connection and refresh.') }
+  const rt = new URLSearchParams(location.search).get('reset');
+  if (rt) return resetView(rt);
   if (!me.authed) return loginView(me.setup);
   load();
 }
@@ -73,13 +75,63 @@ function loginView(setup) {
     <label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" required ${ready ? '' : 'disabled'}><button type="button" class="pwt" aria-label="Show password">${ico('eye')}</button></span></label>
     <p class="err" id="lerr"></p>
     <button class="b dk full" ${ready ? '' : 'disabled'}>Log in</button>
-    <p class="mut sm">Forgot your password? Ask your developer to reset it.</p>
+    <p class="mut sm" id="lnote">${ready ? '<button type="button" class="lnk" id="fpw">Forgot password?</button>' : ''}</p>
   </form></div>`;
+  if (ready) $('#fpw').onclick = () => forgotView(setup, $('[name=email]').value);
   $('.pwt').onclick = () => { const i = $('[name=password]'); i.type = i.type === 'password' ? 'text' : 'password' };
   $('#lf').onsubmit = async e => {
     e.preventDefault(); const f = new FormData(e.target), btn = e.target.querySelector('.b'); btn.disabled = true; btn.textContent = 'Checking…'; $('#lerr').textContent = '';
     try { await api('login', { email: f.get('email'), password: f.get('password') }); load() }
     catch (err) { $('#lerr').textContent = err.message; btn.disabled = false; btn.textContent = 'Log in' }
+  };
+}
+function pwField(name, label, ac) {
+  return `<label>${label}<span class="pw"><input name="${name}" type="password" autocomplete="${ac}" minlength="10" required><button type="button" class="pwt" aria-label="Show password">${ico('eye')}</button></span></label>`;
+}
+function wirePw() { $$('.pwt').forEach(b => b.onclick = () => { const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password' }) }
+const BRAND = `<div class="brand"><img src="/img/mark.svg" alt=""><span><b>IFOURHUB</b><small>ADMIN</small></span></div>`;
+function forgotView(setup, email = '') {
+  $('#root').innerHTML = `<div class="center login"><form class="card narrow" id="ff">
+    ${BRAND}
+    <h1>Reset your password</h1><p class="mut">Enter your admin email. We will send a link to choose a new password.</p>
+    ${setup && setup.mail ? '' : '<div class="note warn">Password reset by email is not set up yet. Your developer needs to add the mail settings in Vercel.</div>'}
+    <label>Email<input name="email" type="email" autocomplete="username" required value="${esc(email)}"></label>
+    <p class="err" id="ferr"></p>
+    <button class="b dk full">Send reset link</button>
+    <p class="mut sm"><button type="button" class="lnk" id="back">Back to log in</button></p>
+  </form></div>`;
+  $('#back').onclick = () => loginView(setup);
+  $('#ff').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), btn = e.target.querySelector('.b'); btn.disabled = true; btn.textContent = 'Sending…'; $('#ferr').textContent = '';
+    try {
+      await api('forgot', { email: f.get('email') });
+      e.target.innerHTML = `${BRAND}
+        <h1>Check your email</h1><p class="mut">If ${esc(f.get('email'))} is an admin login, a reset link is on its way. It works once, for 30 minutes. Look in Spam if it does not arrive in a few minutes.</p>
+        <button type="button" class="b dk full" id="back2">Back to log in</button>`;
+      $('#back2').onclick = () => loginView(setup);
+    } catch (err) { $('#ferr').textContent = err.message; btn.disabled = false; btn.textContent = 'Send reset link' }
+  };
+}
+function resetView(token) {
+  $('#root').innerHTML = `<div class="center login"><form class="card narrow" id="rf">
+    ${BRAND}
+    <h1>Choose a new password</h1><p class="mut">Use at least 10 characters. A few words together are easy to remember and hard to guess.</p>
+    ${pwField('password', 'New password', 'new-password')}
+    ${pwField('confirm', 'Type it again', 'new-password')}
+    <p class="err" id="rerr"></p>
+    <button class="b dk full">Save new password</button>
+  </form></div>`;
+  wirePw();
+  $('#rf').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), btn = e.target.querySelector('.b');
+    if (f.get('password') !== f.get('confirm')) { $('#rerr').textContent = 'The two passwords are not the same.'; return }
+    btn.disabled = true; btn.textContent = 'Saving…'; $('#rerr').textContent = '';
+    try {
+      await api('reset', { token, password: f.get('password') });
+      history.replaceState(null, '', location.pathname);
+      loginView({ login: true, mail: true });
+      $('#lnote').innerHTML = '<span class="ok">Your new password is saved. Log in with it now.</span>';
+    } catch (err) { $('#rerr').textContent = err.message; btn.disabled = false; btn.textContent = 'Save new password' }
   };
 }
 async function load() {

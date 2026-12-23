@@ -238,3 +238,8 @@ html,body{transition:background-color .35s var(--e)}
 /* IFOURHUB: English only, hide the Arabic name boxes */
 [data-da],[data-ca]{display:none}
 .ss.res{background-color:var(--goldl);color:#7a5a12}.ss.sold{background-color:#FBEAE7;color:var(--red)}
+
+/* Forgot and reset password */
+.lnk { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.lnk:hover { opacity: .75; }
+.login .ok { color: #3f7d16; font-weight: 600; }
