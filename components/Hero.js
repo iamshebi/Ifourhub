@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { WhatsApp, Chevron } from "./Icons";
 import Mark from "./Mark";
 import OpenNow from "./OpenNow";
+import HeroServices from "./HeroServices";
 import { site, wa } from "@/lib/content";
 
 const PhoneScene = dynamic(() => import("./three/PhoneScene"), { ssr: false, loading: () => <div className="gl" /> });
@@ -30,6 +31,7 @@ export default function Hero() {
           <PhoneScene mode="hero" className="hero__phone" />
         </div>
       </div>
+      <HeroServices />
       <div className="wrap">
         <dl className="facts">
           <div><dt>Shop</dt><dd>{site.town}, Kannur</dd></div>

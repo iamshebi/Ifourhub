@@ -4,7 +4,7 @@ import AreaCheck from "@/components/AreaCheck";
 import WaForm from "@/components/WaForm";
 import Faq from "@/components/Faq";
 import { WhatsApp, Phone } from "@/components/Icons";
-import { site, wa, visitSteps } from "@/lib/content";
+import { site, wa, visitSteps, doorServices } from "@/lib/content";
 
 export const metadata = {
   title: { absolute: "Free Doorstep Mobile Service within 5 km of Taliparamba | IFOURHUB" },
@@ -15,16 +15,7 @@ export const metadata = {
 
 const book = "Hello IFOURHUB, I would like to book a free doorstep visit.\nWhat I need:\nMy area:";
 
-const services = [
-  ["Repairs", "Screen, battery, charging port, camera, speaker and software. Fixed at your door when possible, or collected and returned."],
-  ["Phone delivery", "Choose on WhatsApp. We bring the phone, you check it, then you pay."],
-  ["Pre-owned phone check", "See the phone in your hand with its battery health and condition before you decide."],
-  ["Trade-in valuation", "We check your old phone at home and confirm the exchange value."],
-  ["Setup and data transfer", "New phone set up, with photos, chats and contacts moved across."],
-  ["Screen glass and case fitting", "Tempered glass, camera protector and case fitted where you are."],
-  ["Accessories delivery", "Chargers, cables, earbuds, power banks and more, brought to you."],
-  ["Pickup and return", "For repairs that need the workshop, we collect and bring it back."],
-];
+const services = doorServices.map((x) => [x.title, x.text]);
 
 const faqs = [
   { q: "What exactly is free?", a: "The visit. Within 5 km of our shop in Taliparamba we do not charge for coming to you, for any service. You only pay for the parts, repairs or products you choose, and we confirm the cost on WhatsApp before any work starts." },
