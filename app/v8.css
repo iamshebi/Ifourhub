@@ -3,7 +3,7 @@
    so the colour shows through, while text and glass cards stay readable. */
 :root, [data-theme="dark"] {
   --flow-base: linear-gradient(165deg, #0e1012 0%, #101315 45%, #0d1112 100%);
-  --fl-1: rgba(173, 224, 82, .20);   /* lime */
+  --fl-1: rgba(var(--acc-rgb), .20);   /* lime */
   --fl-2: rgba(64, 170, 190, .17);   /* lagoon */
   --fl-3: rgba(120, 130, 200, .15);  /* steel violet */
   --fl-4: rgba(90, 200, 150, .14);   /* mint */
@@ -12,7 +12,7 @@
 }
 [data-theme="light"] {
   --flow-base: linear-gradient(165deg, #f5f7f1 0%, #eef3f3 50%, #f3f2f6 100%);
-  --fl-1: rgba(173, 224, 82, .42);
+  --fl-1: rgba(var(--acc-rgb), .42);
   --fl-2: rgba(110, 200, 215, .34);
   --fl-3: rgba(165, 170, 230, .30);
   --fl-4: rgba(140, 225, 180, .30);

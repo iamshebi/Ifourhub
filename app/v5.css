@@ -107,7 +107,7 @@ body::after, .aura, .hero__aura, .pstory__aura, .value__aura, .repairs3d__aura, 
 [data-theme="light"] .tinted img, [data-theme="light"] .place figure { box-shadow: 0 30px 60px -35px rgba(0,0,0,.35), 0 0 0 1px var(--line) !important; }
 
 /* The 5 km block: the one loud moment, full-bleed lime */
-.five { position: relative; background: #ade052; color: #0f1011; overflow: hidden; isolation: isolate; }
+.five { position: relative; background: var(--lime); color: #0f1011; overflow: hidden; isolation: isolate; }
 .five__in { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-block: clamp(4.5rem, 3rem + 7vw, 9rem); }
 .five .five__num { margin: 0; color: #0f1011; font-family: var(--font-wide); font-size: clamp(6rem, 2rem + 17vw, 17rem); line-height: .8; letter-spacing: -.04em; display: flex; align-items: baseline; }
 .five__num small { font-size: .3em; margin-left: .12em; letter-spacing: 0; }

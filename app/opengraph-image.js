@@ -16,7 +16,7 @@ export default function OG() {
         <img src={src} width={300} height={213} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 58, letterSpacing: -2 }}>The iPhone shop that comes to you.</div>
-          <div style={{ fontSize: 28, color: "#ade052", marginTop: 14 }}>Free doorstep service within 5 km · Taliparamba, Kannur</div>
+          <div style={{ fontSize: 28, color: "#9fb69a", marginTop: 14 }}>Free doorstep service within 5 km · Taliparamba, Kannur</div>
         </div>
       </div>
     ),

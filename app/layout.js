@@ -5,6 +5,7 @@ import "./v5.css";
 import "./v6.css";
 import "./v7.css";
 import "./v8.css";
+import "./v9.css";
 import "@fontsource/inter-tight/latin-300.css";
 import "@fontsource/inter-tight/latin-400.css";
 import "@fontsource/inter-tight/latin-500.css";
@@ -53,7 +54,7 @@ const schema = {
 };
 
 // Light by day, dark by night, on the visitor's own clock. A manual choice lasts 8 hours.
-const THEME = "(function(){var d=document.documentElement,t;try{var s=JSON.parse(localStorage.getItem('ifh-theme')||'null');if(s&&Date.now()-s.at<288e5)t=s.t}catch(e){}if(!t){var n=new Date(),h=n.getHours()+n.getMinutes()/60;t=h>=6&&h<18.5?'light':'dark'}d.dataset.theme=t;d.style.colorScheme=t})()";
+const THEME = "(function(){var d=document.documentElement,t;try{var s=JSON.parse(localStorage.getItem('ifh-theme')||'null');if(s&&(s.keep||Date.now()-s.at<288e5))t=s.t}catch(e){}if(!t){var n=new Date(),h=n.getHours()+n.getMinutes()/60;t=h>=6&&h<18.5?'light':'dark'}d.dataset.theme=t;d.style.colorScheme=t})()";
 
 export default function RootLayout({ children }) {
   return (

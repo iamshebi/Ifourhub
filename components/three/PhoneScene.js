@@ -38,7 +38,7 @@ function screenTexture(THREE, dark) {
     g.fillStyle = bg; g.fillRect(0, 0, 640, 1320);
     // soft silver light sweep, one faint lime note
     let rg = g.createRadialGradient(470, 260, 0, 470, 260, 620); rg.addColorStop(0, "rgba(220,224,226,.22)"); rg.addColorStop(1, "rgba(220,224,226,0)"); g.fillStyle = rg; g.fillRect(0, 0, 640, 1320);
-    rg = g.createRadialGradient(120, 1150, 0, 120, 1150, 520); rg.addColorStop(0, "rgba(173,224,82,.20)"); rg.addColorStop(1, "rgba(173,224,82,0)"); g.fillStyle = rg; g.fillRect(0, 0, 640, 1320);
+    rg = g.createRadialGradient(120, 1150, 0, 120, 1150, 520); rg.addColorStop(0, "rgba(110,140,105,.22)"); rg.addColorStop(1, "rgba(110,140,105,0)"); g.fillStyle = rg; g.fillRect(0, 0, 640, 1320);
     g.fillStyle = "#000"; g.beginPath(); g.arc(320, 58, 17, 0, Math.PI * 2); g.fill();
     g.fillStyle = "rgba(255,255,255,.92)"; g.textAlign = "center";
     g.font = "300 30px Helvetica Neue, Helvetica, Arial, sans-serif"; g.fillText("Taliparamba", 320, 214);

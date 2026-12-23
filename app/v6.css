@@ -6,12 +6,12 @@
 .btn--lime, .btn--solid, .nav__cta, .dpill__go { background: var(--brand) !important; color: var(--on-brand) !important; }
 .btn--lime:hover, .btn--solid:hover { opacity: 1; filter: brightness(1.06); }
 .fab { background: var(--brand) !important; color: var(--on-brand) !important; }
-.five .btn--solid { background: #0f1011 !important; color: #ade052 !important; }
+.five .btn--solid { background: #0f1011 !important; color: var(--acc-ink) !important; }
 .hero__h1 .line:last-child > span { color: var(--brand-text); }
 .spec .k, .pc__bh { color: var(--brand-text); }
 .sc__tab.is-on, .ti__chip.is-on { box-shadow: inset 0 0 0 1px var(--brand-text) !important; color: var(--text); }
 .crumbs a:hover, .link:hover { color: var(--brand-text); }
-::selection { background: #ade052; color: #0f1011; }
+::selection { background: var(--lime); color: #0f1011; }
 :focus-visible { outline: 2px solid var(--brand-text); outline-offset: 3px; }
 
 /* Shop photos: never crop a product. Small shop photos keep their own shape. */
