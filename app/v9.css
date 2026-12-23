@@ -71,3 +71,4 @@
 .nav__link, .nav__label { white-space: nowrap; }
 @media (min-width: 1181px) and (max-width: 1500px) { .nav__link { padding: .5rem .55rem !important; font-size: .86rem; } .nav__tt { margin-right: .35rem; } }
 @media (min-width: 1181px) and (max-width: 1300px) { .nav__link { padding: .5rem .42rem !important; font-size: .82rem; } }
+@media (max-width: 1180px) { .nav__bar { justify-content: flex-start !important; } .nav__tt { margin-left: auto !important; } }
