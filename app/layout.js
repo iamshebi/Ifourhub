@@ -3,6 +3,7 @@ import "./v3.css";
 import "./v4.css";
 import "./v5.css";
 import "./v6.css";
+import "./v7.css";
 import "@fontsource/inter-tight/latin-300.css";
 import "@fontsource/inter-tight/latin-400.css";
 import "@fontsource/inter-tight/latin-500.css";

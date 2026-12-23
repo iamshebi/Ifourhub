@@ -1,0 +1,101 @@
+/* v7: glass. Small rounded corners, soft drop shadows and frosted panels that blur what sits behind them.
+   Owner's request, Dec 23. A quiet ambient light sits behind the page so the glass has something to blur. */
+:root, [data-theme="dark"] {
+  --r-g: 14px; --r-g-sm: 10px;
+  --g-bg: rgba(30, 32, 34, .55); --g-bg-2: rgba(40, 43, 45, .5);
+  --g-edge: rgba(255, 255, 255, .10); --g-hi: rgba(255, 255, 255, .14);
+  --g-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 18px 40px -18px rgba(0,0,0,.75), 0 4px 12px -4px rgba(0,0,0,.45);
+  --g-shadow-up: 0 1px 0 rgba(255,255,255,.08) inset, 0 30px 60px -22px rgba(0,0,0,.85), 0 8px 18px -6px rgba(0,0,0,.5);
+  --amb-1: rgba(173, 224, 82, .16); --amb-2: rgba(160, 170, 185, .14);
+}
+[data-theme="light"] {
+  --g-bg: rgba(255, 255, 255, .58); --g-bg-2: rgba(255, 255, 255, .45);
+  --g-edge: rgba(255, 255, 255, .85); --g-hi: rgba(255, 255, 255, .95);
+  --g-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -20px rgba(30,40,20,.28), 0 3px 10px -4px rgba(30,40,20,.14);
+  --g-shadow-up: 0 1px 0 rgba(255,255,255,.95) inset, 0 30px 60px -24px rgba(30,40,20,.34), 0 8px 18px -6px rgba(30,40,20,.16);
+  --amb-1: rgba(173, 224, 82, .30); --amb-2: rgba(150, 165, 185, .26);
+}
+
+/* Ambient light behind everything */
+body::before { content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
+  background: radial-gradient(38vmax 38vmax at 12% 18%, var(--amb-1), transparent 70%), radial-gradient(42vmax 42vmax at 88% 62%, var(--amb-2), transparent 70%), radial-gradient(30vmax 30vmax at 40% 92%, var(--amb-1), transparent 70%);
+  filter: blur(20px); }
+body { background: transparent !important; }
+main, .foot { position: relative; }
+
+/* The glass recipe */
+.pc, .cw__tile, .ti__result, .ti__form .ti__group, .ac, .distance, .close__inner, .map, .gal__item figure, .finder__tile, .about__img figure, .place figure,
+.nav__bar, .nav__drop ul, .dpill, .menu__foot, .sc__bar, .wf {
+  background: var(--g-bg) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--g-edge) !important;
+  border-radius: var(--r-g) !important;
+  box-shadow: var(--g-shadow) !important;
+}
+.nav__bar { border-radius: 16px !important; }
+.dpill { border-radius: 999px !important; }
+.finder__tile, .gal__item figure, .about__img figure, .place figure, .map { overflow: hidden; }
+
+/* Product cards: glass frame, white photo inset like a lit display */
+.pc { padding: 10px; overflow: hidden; transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.pc__img { border-radius: var(--r-g-sm); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.pc__body { padding: .9rem .35rem .2rem; }
+.pc__go { margin-top: .9rem; }
+.cw__tile { display: block; padding: 8px; transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.cw__img { border-radius: var(--r-g-sm); }
+.cw__cap { padding: .6rem .35rem .2rem; }
+@media (hover: hover) {
+  .pc:hover, .cw__tile:hover, .finder__tile:hover { transform: translateY(-4px); box-shadow: var(--g-shadow-up) !important; }
+}
+
+/* Buttons: glass. Primary is lime glass, secondary is clear glass. */
+.btn, .btn--small, .fab, .rail__ctrl button { border-radius: 12px !important; }
+.btn--line, .pc__go {
+  background: var(--g-bg-2) !important; color: var(--text) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--g-edge) !important;
+  box-shadow: 0 1px 0 var(--g-hi) inset, 0 10px 24px -14px rgba(0,0,0,.5) !important;
+}
+.btn--line:hover, .pc__go:hover { box-shadow: 0 1px 0 var(--g-hi) inset, 0 0 0 1px rgba(173,224,82,.55), 0 14px 28px -14px rgba(0,0,0,.55) !important; }
+.btn--lime, .btn--solid, .nav__cta, .dpill__go, .fab {
+  background: linear-gradient(180deg, rgba(196, 238, 120, .92), rgba(160, 212, 70, .88)) !important; color: #0f1011 !important;
+  -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(220, 250, 170, .7) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 -2px 6px rgba(70, 110, 10, .18) inset, 0 12px 26px -12px rgba(120, 170, 40, .65) !important;
+}
+.btn--lime:hover, .btn--solid:hover, .nav__cta:hover { transform: translateY(-1px); filter: brightness(1.04); }
+.btn:active, .fab:active { transform: translateY(1px) scale(.99); }
+.dpill__go { border-radius: 999px !important; }
+.five .btn--solid { background: rgba(15,16,17,.88) !important; color: #ade052 !important; border-color: rgba(15,16,17,.9) !important; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 12px 26px -12px rgba(0,0,0,.5) !important; }
+.rail__ctrl button { background: var(--g-bg-2) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--g-edge); box-shadow: var(--g-shadow) !important; }
+
+/* Fields, chips and tabs */
+.sc__search, .ti__select select, .wf__f input, .wf__f textarea, .ti__text {
+  border-radius: var(--r-g-sm) !important; background: var(--g-bg-2) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--g-hi) inset, inset 0 0 0 1px var(--g-edge) !important;
+}
+.sc__tab, .ti__chip, .chips-list li, .pc__tag, .pc__bh, .five li {
+  border-radius: var(--r-g-sm) !important; background: var(--g-bg-2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--g-hi) inset, inset 0 0 0 1px var(--g-edge) !important;
+}
+.pc__tag, .pc__bh { border-radius: 6px !important; }
+.sc__tab.is-on, .ti__chip.is-on { box-shadow: 0 1px 0 var(--g-hi) inset, inset 0 0 0 1.5px var(--brand-text) !important; background: rgba(173,224,82,.14) !important; }
+.five li { background: rgba(255,255,255,.22); box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, inset 0 0 0 1px rgba(15,16,17,.18) !important; }
+
+/* Panels that held lines only get the glass too */
+.ti__form .ti__group { padding: 1rem 1.1rem; }
+.close__inner { padding: clamp(1.5rem, 1rem + 2vw, 2.6rem); align-items: center; }
+.sc__bar { padding: .8rem; }
+.wf { padding: clamp(1rem, .8rem + 1vw, 1.6rem); }
+.menu__foot { padding: 1.2rem; }
+.tinted img, .item__img img { border-radius: var(--r-g) !important; }
+.item__img--white img { box-shadow: var(--g-shadow) !important; }
+
+/* No blur where the browser cannot do it */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, [data-theme="dark"] { --g-bg: rgba(30, 32, 34, .92); --g-bg-2: rgba(40, 43, 45, .9); }
+  [data-theme="light"] { --g-bg: rgba(255,255,255,.94); --g-bg-2: rgba(255,255,255,.9); }
+}
+@media (prefers-reduced-motion: reduce) { .pc, .cw__tile { transition: none; } .pc:hover, .cw__tile:hover, .finder__tile:hover { transform: none; } }
