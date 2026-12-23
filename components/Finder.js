@@ -6,7 +6,7 @@ const tiles = [
   { href: "/shop/iphones", title: "iPhone", line: "Current models, sealed in the box.", img: photo.newPhones },
   { href: "/shop/android", title: "Android", line: "Samsung, OnePlus, Xiaomi, Vivo, OPPO and more.", img: { src: "/img/android-phone.webp", alt: "An Android phone resting on a sofa" } },
   { href: "/pre-owned", title: "Pre-owned", line: "Listed with battery health and condition.", img: photo.preowned },
-  { href: "/shop/accessories", title: "Accessories", line: "Cases, glass, chargers, cables and power.", img: { src: "/products/magnetic-power-bank.webp", alt: "Magnetic power bank" }, white: true },
+  { href: "/shop/accessories", title: "Accessories", line: "Cases, glass, chargers, cables and power.", img: { src: "/products/magnetic-power-bank-v2.webp", alt: "Magnetic power bank" }, white: true },
 ];
 
 export default function Finder() {
@@ -24,7 +24,7 @@ export default function Finder() {
         ))}
       </div>
       <ul className="trust" aria-label="Why customers buy from us">
-        {["Battery health on every pre-owned phone", "Test it before you pay", "Repairs at the bench or your door", "EMI options, ask in store"].map((t, i) => (
+        {["Battery health on every pre-owned phone", "Test it before you pay", "Repairs at the bench or your door", "EMI available on phones"].map((t, i) => (
           <Reveal as="li" className="r3d" key={t} delay={i * 70}>{t}</Reveal>
         ))}
       </ul>

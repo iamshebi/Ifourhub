@@ -2,6 +2,7 @@ import "./globals.css";
 import "./v3.css";
 import "./v4.css";
 import "./v5.css";
+import "./v6.css";
 import "@fontsource/inter-tight/latin-300.css";
 import "@fontsource/inter-tight/latin-400.css";
 import "@fontsource/inter-tight/latin-500.css";
@@ -30,7 +31,7 @@ export const metadata = {
   keywords: ["iPhone shop Taliparamba", "mobile shop Taliparamba", "phone repair Taliparamba", "pre-owned iPhone Kannur", "iPhone repair Kannur", "mobile accessories Taliparamba", "Android phones Taliparamba"],
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
-export const viewport = { themeColor: "#0d0e0c", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport = { themeColor: "#0f1011", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const schema = {
   "@context": "https://schema.org", "@type": "MobilePhoneStore", "@id": `${site.url}/#store`, name: "IFOURHUB", url: site.url,

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Close from "@/components/Close";
 import RepairPhone from "@/components/RepairPhone";
@@ -7,7 +8,7 @@ import WaForm from "@/components/WaForm";
 import CategoryWall from "@/components/CategoryWall";
 import { repairs, repairSteps, photo, wa, site } from "@/lib/content";
 
-export const metadata = { title: { absolute: "Mobile Repairs in Taliparamba | IFOURHUB" }, alternates: { canonical: "/repairs" }, description: "iPhone and Android repairs at IFOURHUB, Taliparamba: screens, batteries, charging ports, cameras, software and board-level faults. Estimate confirmed before work starts." };
+export const metadata = { title: { absolute: "Mobile Repairs in Taliparamba | IFOURHUB" }, alternates: { canonical: "/repairs" }, description: "iPhone and Android repairs at IFOURHUB, Taliparamba: screens, batteries, charging ports, cameras, software and chip-level faults. Estimate confirmed before work starts." };
 
 const ld = { "@context": "https://schema.org", "@type": "Service", serviceType: "Mobile phone repair", provider: { "@id": `${site.url}/#store` },
   areaServed: { "@type": "City", name: "Taliparamba" },
@@ -21,7 +22,11 @@ export default function Repairs() {
         <Crumbs items={[["/", "Home"], ["/repairs", "Repairs"]]} />
         <div className="phead__row">
           <h1 className="display">Care for the phone you rely on.</h1>
-          <p className="lead">iPhone and Android repairs, at the bench or at your door. Diagnosis, estimate, parts and timing are confirmed before we start.</p>
+          <p className="lead">We do every repair on iPhone and Android, including chip-level work on the board, at the bench or at your door. Diagnosis, estimate, parts and timing are confirmed before we start.</p>
+        </div>
+        <div className="value__actions" style={{ marginTop: "2rem" }}>
+          <Link className="btn btn--line" href="/repairs/iphone">iPhone repairs</Link>
+          <Link className="btn btn--line" href="/repairs/android">Android repairs</Link>
         </div>
       </header>
       <RepairPhone />

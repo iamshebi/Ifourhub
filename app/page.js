@@ -16,16 +16,16 @@ import { WhatsApp, Chevron } from "@/components/Icons";
 import { site, wa, msg, range } from "@/lib/content";
 
 const picks = [
-  ["black-wireless-earbuds", "audio", "Wireless earbuds", "For calls, music and the gym."],
-  ["magnetic-wireless-charger", "accessories", "Magnetic chargers", "Snap on and charge."],
-  ["black-smartwatch", "wearables", "Smartwatches", "Set up with your phone before you leave."],
-  ["rugged-protective-case", "accessories", "Cases", "Clear, silicone, rugged and folio."],
-  ["tempered-glass-film", "accessories", "Screen glass", "Fitted while you wait."],
-  ["portable-bluetooth-speaker", "audio", "Speakers", "Portable sound for anywhere."],
-  ["magnetic-power-bank", "accessories", "Power banks", "Magnetic and high capacity."],
-  ["white-over-ear-headphones", "audio", "Headphones", "Over-ear and neckband."],
-  ["car-phone-holder", "accessories", "Car accessories", "Mounts and car chargers."],
-  ["mini-tripod", "gadgets", "Stands and tripods", "For calls, content and the desk."],
+  ["black-wireless-earbuds-v2", "audio", "Wireless earbuds", "For calls, music and the gym."],
+  ["magnetic-wireless-charger-v2", "accessories", "Magnetic chargers", "Snap on and charge."],
+  ["black-smartwatch-v2", "wearables", "Smartwatches", "Set up with your phone before you leave."],
+  ["rugged-protective-case-v2", "accessories", "Cases", "Clear, silicone, rugged and folio."],
+  ["clear-screen-protector-v2", "accessories", "Screen glass", "Fitted while you wait."],
+  ["portable-bluetooth-speaker-v2", "audio", "Speakers", "Portable sound for anywhere."],
+  ["magnetic-power-bank-v2", "accessories", "Power banks", "Magnetic and high capacity."],
+  ["white-over-ear-headphones-v2", "audio", "Headphones", "Over-ear and neckband."],
+  ["suction-wireless-car-holder", "accessories", "Car accessories", "Mounts and car chargers."],
+  ["mini-tripod-v2", "gadgets", "Stands and tripods", "For calls, content and the desk."],
 ];
 
 export default function Home() {
@@ -67,7 +67,7 @@ export default function Home() {
                 ["Battery health, stated", "Every pre-owned iPhone is listed with its battery health and storage, so you know what you are buying."],
                 ["Check it first", "Hold it and test it at the shop, or we bring it to your door before you pay."],
                 ["Trade in", "Your current phone goes towards the next one, new or pre-owned."],
-                ["EMI", "Spread the cost in monthly payments. Ask us which options apply."],
+                ["EMI available", "Buy your next phone on easy monthly payments. Ask us for the plans on WhatsApp."],
                 ["Delivery", "We deliver the phone to you, with accessories set up if you want."],
               ].map(([k, v], i) => (
                 <Reveal as="li" key={k} delay={i * 70}><span className="k">{k}</span><p>{v}</p></Reveal>

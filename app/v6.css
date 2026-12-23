@@ -1,0 +1,36 @@
+/* v6: the brand lime returns as the main colour (owner's request, Dec 23).
+   Primary actions, the WhatsApp button and key accents are lime in both themes. */
+:root, [data-theme="dark"] { --brand: #ade052; --on-brand: #0f1011; --brand-text: #ade052; }
+[data-theme="light"] { --brand: #ade052; --on-brand: #0f1011; --brand-text: #4f7a12; }
+
+.btn--lime, .btn--solid, .nav__cta, .dpill__go { background: var(--brand) !important; color: var(--on-brand) !important; }
+.btn--lime:hover, .btn--solid:hover { opacity: 1; filter: brightness(1.06); }
+.fab { background: var(--brand) !important; color: var(--on-brand) !important; }
+.five .btn--solid { background: #0f1011 !important; color: #ade052 !important; }
+.hero__h1 .line:last-child > span { color: var(--brand-text); }
+.spec .k, .pc__bh { color: var(--brand-text); }
+.sc__tab.is-on, .ti__chip.is-on { box-shadow: inset 0 0 0 1px var(--brand-text) !important; color: var(--text); }
+.crumbs a:hover, .link:hover { color: var(--brand-text); }
+::selection { background: #ade052; color: #0f1011; }
+:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 3px; }
+
+/* Shop photos: never crop a product. Small shop photos keep their own shape. */
+.about__img figure { aspect-ratio: 15 / 14 !important; }
+.about__img img, .place figure img { object-position: center; }
+.cw__img img { object-fit: contain !important; padding: 6%; }
+.pc__img img { object-fit: contain !important; }
+
+/* Lists of models and brands */
+.chips-list { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips-list li { padding: .55rem .9rem; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--soft); font-size: .95rem; }
+
+/* Gallery */
+.gal .h2 { margin-bottom: 2rem; }
+.gal__shop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); max-width: 60rem; }
+.gal__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.5rem); }
+.gal__item figure { margin: 0; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.gal__grid .gal__item figure { aspect-ratio: 4 / 5; }
+.gal__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gal__item figcaption { margin-top: .7rem; font-size: .9rem; color: var(--soft); }
+@media (max-width: 900px) { .gal__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .gal__shop { grid-template-columns: 1fr; } }

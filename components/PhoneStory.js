@@ -11,7 +11,7 @@ const PhoneScene = dynamic(() => import("./three/PhoneScene"), { ssr: false });
 const chapters = [
   { r: [0, 0.2], k: "New iPhones", t: "Sealed in the box, current models.", p: "Tell us the model, colour and storage. We send what is on the shelf today, with the price." },
   { r: [0.22, 0.44], k: "Pre-owned", t: "Battery health, stated on every phone.", p: "Test it in your hand before you pay, at the shop or at your door." },
-  { r: [0.46, 0.76], k: "Repairs", t: "We open it up, down to the board.", p: "Screens, batteries, charging ports, cameras and board-level faults, with the cost agreed first." },
+  { r: [0.46, 0.76], k: "Repairs", t: "Every repair, down to the chip.", p: "Screens, batteries, charging ports, cameras and chip-level faults on the board, with the cost agreed first." },
   { r: [0.8, 1], k: "Trade-in", t: "Up to 80% back for your old phone.", p: "It goes towards the next one, new or pre-owned. EMI available." },
 ];
 

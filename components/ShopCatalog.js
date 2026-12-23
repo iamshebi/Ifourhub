@@ -18,7 +18,7 @@ function Card({ p, cat, preowned, i }) {
     <Reveal as="article" className="pc r3d" delay={(i % 4) * 70}>
       <div className={`pc__img ${p.i ? "" : "pc__img--none"}`}>
         {p.i && p.i.startsWith("brand-") && <span className="pc__rep">Representative image</span>}
-        {p.i ? <img src={`/products/${p.i}`} alt={label} loading={i < 8 ? "eager" : "lazy"} />
+        {p.i ? <img src={/^https:\/\//.test(p.i) ? p.i : `/products/${p.i}`} alt={label} loading={i < 8 ? "eager" : "lazy"} />
           : <span className="pc__ph" aria-hidden="true"><span className="pc__phone"><i /></span><span className="pc__brand">{p.b || "IFOURHUB"}</span></span>}
       </div>
       <div className="pc__body">

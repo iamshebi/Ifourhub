@@ -24,11 +24,12 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={120}>
           <ul className="contact">
-            <li><span>Address</span><p>{site.town}, {site.district} {site.postcode}</p></li>
+            <li><span>Address</span><p>{site.town}, {site.district} {site.postcode}<br /><small>Plus code {site.plus}</small></p></li>
             {site.hours.map((h) => <li key={h.days}><span>{h.days}</span><p>{h.time}</p></li>)}
             <li><span>WhatsApp</span><a href={wa(msg.hello)} target="_blank" rel="noopener">{site.waDisplay}</a></li>
             <li><span>Call</span><a href={`tel:+${site.wa}`}>{site.waDisplay}</a></li>
             <li><span>Shop line</span><a href={`tel:${site.storeLine}`}>{site.storeLineDisplay}</a></li>
+            <li><span>EMI</span><a href={wa(msg.emi)} target="_blank" rel="noopener">Available on phones, ask for plans</a></li>
             <li><span>Instagram</span><a href={site.instagram} target="_blank" rel="noopener">@ifourhub</a></li>
             <li><span>Updates</span><a href={site.waGroup} target="_blank" rel="noopener">Join the WhatsApp group</a></li>
           </ul>

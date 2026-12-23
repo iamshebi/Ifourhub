@@ -52,7 +52,7 @@ let BM = { k: '', m: null };
 function baseMap() { if (BM.k !== BASE) BM = { k: BASE, m: new Map(JSON.parse(BASE).products.map(x => [x.id, JSON.stringify(x)])) }; return BM.m }
 function isChanged(p) { const b = baseMap().get(p.id); return !b || b !== JSON.stringify(p) }
 function saveDraft() { try { if (changed()) localStorage.setItem('zm-admin-draft', JSON.stringify({ sha: SHA, cat: CAT, imgs: IMGS, at: Date.now() })); else localStorage.removeItem('zm-admin-draft') } catch (_) { toast('Draft too large to keep offline. Publish soon so photos are not lost.', 'warn') } }
-const imgSrc = p => !p.i ? '' : (IMGS['public/products/' + p.i] ? 'data:' + mime(p.i) + ';base64,' + IMGS['public/products/' + p.i] : PREV[p.i] || '/products/' + p.i);
+const imgSrc = p => !p.i ? '' : (IMGS['public/products/' + p.i] ? 'data:' + mime(p.i) + ';base64,' + IMGS['public/products/' + p.i] : PREV[p.i] || (/^https:\/\//.test(p.i) ? p.i : '/products/' + p.i));
 const mime = f => /\.webp$/.test(f) ? 'image/webp' : /\.png$/.test(f) ? 'image/png' : 'image/jpeg';
 function uid(base) { let id = slug(base), k = id, i = 2; while (byId(k)) k = id + '-' + i++; return k }
 
