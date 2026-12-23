@@ -1,0 +1,58 @@
+/* v8: flowing water-like colour behind the site. Owner's request, Dec 23.
+   Soft lights drift slowly on their own and shift with scroll. Sections become translucent
+   so the colour shows through, while text and glass cards stay readable. */
+:root, [data-theme="dark"] {
+  --flow-base: linear-gradient(165deg, #0e1012 0%, #101315 45%, #0d1112 100%);
+  --fl-1: rgba(173, 224, 82, .20);   /* lime */
+  --fl-2: rgba(64, 170, 190, .17);   /* lagoon */
+  --fl-3: rgba(120, 130, 200, .15);  /* steel violet */
+  --fl-4: rgba(90, 200, 150, .14);   /* mint */
+  --fl-5: rgba(200, 210, 220, .07);  /* silver */
+  --sec: rgba(15, 16, 17, .42); --sec-raised: rgba(22, 23, 25, .52); --sec-edge: rgba(255,255,255,.06);
+}
+[data-theme="light"] {
+  --flow-base: linear-gradient(165deg, #f5f7f1 0%, #eef3f3 50%, #f3f2f6 100%);
+  --fl-1: rgba(173, 224, 82, .42);
+  --fl-2: rgba(110, 200, 215, .34);
+  --fl-3: rgba(165, 170, 230, .30);
+  --fl-4: rgba(140, 225, 180, .30);
+  --fl-5: rgba(255, 255, 255, .7);
+  --sec: rgba(250, 250, 248, .34); --sec-raised: rgba(255, 255, 255, .42); --sec-edge: rgba(255,255,255,.75);
+}
+
+/* The field */
+body::before { display: none !important; }
+.flow { --sp: 0; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--flow-base); contain: strict; }
+.flow__layer { position: absolute; inset: -20%; will-change: transform; transition: transform .6s linear; }
+.flow__layer--a { transform: translate3d(calc(var(--sp) * -12vw), calc(var(--sp) * -18vh), 0) rotate(calc(var(--sp) * 25deg)); }
+.flow__layer--b { transform: translate3d(calc(var(--sp) * 14vw), calc(var(--sp) * 10vh), 0) rotate(calc(var(--sp) * -20deg)); }
+.flow__layer--c { transform: translate3d(0, calc(var(--sp) * -30vh), 0) scale(calc(1 + var(--sp) * .25)); }
+.flow__b { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+.flow__b--1 { width: 70vmax; height: 55vmax; left: -5%; top: 0%; background: radial-gradient(closest-side, var(--fl-1), transparent); animation: flow-a 26s ease-in-out infinite alternate; }
+.flow__b--2 { width: 60vmax; height: 60vmax; right: -10%; top: 35%; background: radial-gradient(closest-side, var(--fl-2), transparent); animation: flow-b 32s ease-in-out infinite alternate; }
+.flow__b--3 { width: 65vmax; height: 50vmax; left: 20%; top: 55%; background: radial-gradient(closest-side, var(--fl-3), transparent); animation: flow-c 38s ease-in-out infinite alternate; }
+.flow__b--4 { width: 50vmax; height: 50vmax; left: 45%; top: -5%; background: radial-gradient(closest-side, var(--fl-4), transparent); animation: flow-b 29s ease-in-out -8s infinite alternate-reverse; }
+.flow__b--5 { width: 80vmax; height: 40vmax; left: 0; top: 30%; background: radial-gradient(closest-side, var(--fl-5), transparent); animation: flow-a 44s ease-in-out -12s infinite alternate-reverse; }
+/* A slow moving sheen, like light on water */
+.flow__sheen { position: absolute; inset: -50%; opacity: .55; background: repeating-linear-gradient(115deg, transparent 0 9%, var(--fl-5) 12%, transparent 18% 30%); animation: flow-sheen 40s linear infinite; mix-blend-mode: soft-light; }
+@keyframes flow-a { 0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); } 50% { transform: translate3d(14vw, 8vh, 0) scale(1.15) rotate(20deg); } 100% { transform: translate3d(4vw, 18vh, 0) scale(.92) rotate(-10deg); } }
+@keyframes flow-b { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-16vw, -10vh, 0) scale(1.2); } 100% { transform: translate3d(-6vw, 12vh, 0) scale(.9); } }
+@keyframes flow-c { 0% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(10vw, -14vh, 0) rotate(-25deg) scale(1.1); } 100% { transform: translate3d(-12vw, -4vh, 0) rotate(15deg); } }
+@keyframes flow-sheen { from { transform: translate3d(-10%, 0, 0); } to { transform: translate3d(10%, 0, 0); } }
+
+/* Let the colour through: sections go translucent instead of solid white or black */
+html, body { background: transparent !important; }
+html { background-color: var(--bg) !important; }
+.hero--v5 { background: transparent !important; }
+.curtain { background: var(--sec) !important; box-shadow: inset 0 1px 0 var(--sec-edge); }
+.curtain--raised { background: var(--sec-raised) !important; }
+.foot { background: var(--sec-raised) !important; }
+.menu { background: var(--bg) !important; }
+
+/* Floating bar: room at the bottom of the page so nothing sits under it */
+@media (max-width: 900px) { .foot { padding-bottom: calc(var(--s4) + 84px) !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__b, .flow__sheen { animation: none !important; }
+  .flow__layer { transform: none !important; }
+}

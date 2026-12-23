@@ -4,6 +4,7 @@ import "./v4.css";
 import "./v5.css";
 import "./v6.css";
 import "./v7.css";
+import "./v8.css";
 import "@fontsource/inter-tight/latin-300.css";
 import "@fontsource/inter-tight/latin-400.css";
 import "@fontsource/inter-tight/latin-500.css";
@@ -15,6 +16,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ButtonGlow from "@/components/ButtonGlow";
 import DoorstepPill from "@/components/DoorstepPill";
+import FlowBg from "@/components/FlowBg";
 import Tracking from "@/components/Tracking";
 import { site, wa, msg } from "@/lib/content";
 import { WhatsApp } from "@/components/Icons";
@@ -61,6 +63,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://images.unsplash.com" />
       </head>
       <body>
+        <FlowBg />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <SmoothScroll />
         <ButtonGlow />

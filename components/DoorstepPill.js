@@ -8,7 +8,14 @@ export default function DoorstepPill() {
   const path = usePathname();
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const on = () => setShow(window.scrollY > window.innerHeight * 0.6);
+    // Stay hidden while the home page's own list of doorstep services is on screen.
+    const panel = () => document.querySelector(".hsvc");
+    const on = () => {
+      const p = panel();
+      const r = p && p.getBoundingClientRect();
+      const panelOnScreen = r && r.bottom > 0 && r.top < window.innerHeight;
+      setShow(window.scrollY > window.innerHeight * 0.6 && !panelOnScreen);
+    };
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, [path]);
